@@ -1,10 +1,12 @@
 package org.example;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class SelectionSort {
+public class SelectionSort implements SortServiceLib {
     private int changeCnt = 0;
+    private ArrayList<Integer> sortedArr;
 
     // selection sort 오름차순 예시코드
     public void selectionSort(ArrayList<Integer> arr) {
@@ -19,10 +21,22 @@ public class SelectionSort {
                 }
             }
         }
+        sortedArr = arr;
+    }
+
+    @Override
+    public String getSortName() {
+        return "selectionSort";
     }
 
     public int getChangeCnt() {
         return changeCnt;
+    }
+
+    @Override
+    public ArrayList<Integer> getSortedArray(ArrayList<Integer> unsortedArr) {
+        selectionSort(unsortedArr);
+        return sortedArr;
     }
 
     public static void main(String[] args) {
